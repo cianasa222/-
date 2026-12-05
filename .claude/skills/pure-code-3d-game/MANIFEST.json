@@ -1,17 +1,17 @@
 {
   "name": "pure-code-3d-game",
-  "version": "4.9.0",
-  "generated_at_cst": "2026-11-27",
-  "single_get_bundle_key": "skills/pure-code-3d-game/versions/v4.9.0/bundle.json",
-  "module_index_key": "skills/pure-code-3d-game/versions/v4.9.0/MODULES.json",
-  "bundle_sha256": "f44d6ad78fba87b512613f29f62a465156b0ea5adcd5839c04c063280115dba7",
-  "source_archive_prefix": "github:d41349a4897c8ca9797fe8a5b1aef176efa03d70",
-  "file_count": 128,
+  "version": "4.10.0",
+  "generated_at_cst": "2026-12-05",
+  "single_get_bundle_key": "skills/pure-code-3d-game/versions/v4.10.0/bundle.json",
+  "module_index_key": "skills/pure-code-3d-game/versions/v4.10.0/MODULES.json",
+  "bundle_sha256": "5b500da33b286bbdab0a23849d2ef26d974f239ca8ce96d08d7644820687b79e",
+  "source_archive_prefix": "github:cdb032fffee0bec56b186c41d55cacf63f742e9d",
+  "file_count": 132,
   "files": {
     "skills/pure-code-3d-game/SKILL.md": {
       "rel": "SKILL.md",
-      "sha256": "cf15542ed863e92061cb76f918766d1d582433bda3b9c3b20ccfcb2f8b96aee5",
-      "bytes": 10331
+      "sha256": "9ad06716a3142298262711d2c169200b48d882cd6ad4f95b78a3d6c15a253342",
+      "bytes": 11197
     },
     "skills/pure-code-3d-game/examples/general-exploration.json": {
       "rel": "examples/general-exploration.json",
@@ -265,8 +265,8 @@
     },
     "skills/pure-code-3d-game/MODULES.json": {
       "rel": "MODULES.json",
-      "sha256": "7d9c30235ac6ae73807912579379a85820980b04fb400394ce7ed5133fa8422f",
-      "bytes": 10217
+      "sha256": "8e9e96e00a234ace43527f4853b589b9c65ebfd17343c40cb46bd4bd3c8b38e9",
+      "bytes": 10654
     },
     "skills/pure-code-3d-game/tools/module-router.mjs": {
       "rel": "tools/module-router.mjs",
@@ -647,6 +647,26 @@
       "rel": "references/v4.9-handoff.md",
       "sha256": "83e7001ec2f8a3abf9c7b73105c2008d27671440104d401716699b4d18b122e6",
       "bytes": 806
+    },
+    "skills/pure-code-3d-game/references/visual-quality-engineering.md": {
+      "rel": "references/visual-quality-engineering.md",
+      "sha256": "1f2c6c0ee7551535a26b4cb44aab2e637ad5d4473e032c653b414049f644e1a5",
+      "bytes": 5648
+    },
+    "skills/pure-code-3d-game/tools/visual-quality.mjs": {
+      "rel": "tools/visual-quality.mjs",
+      "sha256": "59fe0617a90a3f53ef9a77d113a73cdcb29b83bf87eb61ad79cd535f9c573835",
+      "bytes": 5694
+    },
+    "skills/pure-code-3d-game/tests/test_visual_quality.mjs": {
+      "rel": "tests/test_visual_quality.mjs",
+      "sha256": "d5d22b9a8e83a30ce7df2d66c219525991f57630f27a6714fb407f3d00318513",
+      "bytes": 2291
+    },
+    "skills/pure-code-3d-game/references/v4.10-handoff.md": {
+      "rel": "references/v4.10-handoff.md",
+      "sha256": "162e1e6963c0f6bd214da5d709cdec9754477f38e9846352997a5352a50d934e",
+      "bytes": 672
     }
   },
   "validation": {
@@ -676,7 +696,10 @@
     "kv_sync": "KV_SYNC_PENDING; last confirmed v4.7.0",
     "v4_9_0": "28 direct JS assertions passed; Node suite and Chrome NOT_RUN",
     "browser_playtest": "SOURCE_IMPLEMENTED_CHROME_NOT_RUN",
-    "gameplay_templates": "REFERENCE_ONLY_NOT_PORTED"
+    "gameplay_templates": "REFERENCE_ONLY_NOT_PORTED",
+    "v4_10_0": "20 direct JavaScript assertions passed on synthetic fixtures; full Node suite, browser/GPU, real visual model, CI and device NOT RUN",
+    "visual_quality": "REFERENCE_COMPONENTS_IMPLEMENTED_ADAPTERS_PENDING",
+    "parameter_discovery": "LEDGER_AND_BOUNDED_SEARCH_IMPLEMENTED_SOURCE_ADAPTERS_PENDING"
   },
   "kv_sync_status": "KV_SYNC_PENDING"
 }

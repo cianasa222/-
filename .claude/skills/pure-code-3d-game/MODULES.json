@@ -1,5 +1,5 @@
 {
-  "version": "4.9.0",
+  "version": "4.10.0",
   "core": [
     "SKILL.md",
     "references/strict-procedural-world.md",
@@ -293,6 +293,18 @@
       "files": [
         "integrations/opengame/SKILL.md",
         "integrations/opengame/UPSTREAM.md"
+      ]
+    },
+    "visual-quality": {
+      "depends": [
+        "verification",
+        "registry"
+      ],
+      "trigger": "visual quality, reference comparison, automatic parameter discovery, inverse rendering, visual QA, regression, anti-degradation, optimization, screenshot review",
+      "files": [
+        "references/visual-quality-engineering.md",
+        "tools/visual-quality.mjs",
+        "tests/test_visual_quality.mjs"
       ]
     }
   }

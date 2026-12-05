@@ -1,11 +1,11 @@
 {
   "skill": "pure-code-3d-game",
-  "active_version": "4.9.0",
-  "active_manifest_key": "skills/pure-code-3d-game/versions/v4.9.0/MANIFEST.json",
-  "single_get_bundle_key": "skills/pure-code-3d-game/versions/v4.9.0/bundle.json",
-  "bundle_sha256": "f44d6ad78fba87b512613f29f62a465156b0ea5adcd5839c04c063280115dba7",
-  "immutable_version_prefix": "skills/pure-code-3d-game/versions/v4.9.0/",
-  "rollback_version_prefix": "skills/pure-code-3d-game/versions/v4.8.0/",
+  "active_version": "4.10.0",
+  "active_manifest_key": "skills/pure-code-3d-game/versions/v4.10.0/MANIFEST.json",
+  "single_get_bundle_key": "skills/pure-code-3d-game/versions/v4.10.0/bundle.json",
+  "bundle_sha256": "5b500da33b286bbdab0a23849d2ef26d974f239ca8ce96d08d7644820687b79e",
+  "immutable_version_prefix": "skills/pure-code-3d-game/versions/v4.10.0/",
+  "rollback_version_prefix": "skills/pure-code-3d-game/versions/v4.9.0/",
   "validation": {
     "node_tests": "Historical v4.2 61/61; full Node suite not rerun for v4.9",
     "general_contracts": "2D turn-based and multi-perspective native 3D declarations checked; CLI release exercised with synthetic evidence",
@@ -33,16 +33,19 @@
     "kv_sync": "KV_SYNC_PENDING; last confirmed v4.7.0",
     "v4_9_0": "28 direct JS assertions passed; Node suite and Chrome NOT_RUN",
     "browser_playtest": "SOURCE_IMPLEMENTED_CHROME_NOT_RUN",
-    "gameplay_templates": "REFERENCE_ONLY_NOT_PORTED"
+    "gameplay_templates": "REFERENCE_ONLY_NOT_PORTED",
+    "v4_10_0": "20 direct JavaScript assertions passed on synthetic fixtures; full Node suite, browser/GPU, real visual model, CI and device NOT RUN",
+    "visual_quality": "REFERENCE_COMPONENTS_IMPLEMENTED_ADAPTERS_PENDING",
+    "parameter_discovery": "LEDGER_AND_BOUNDED_SEARCH_IMPLEMENTED_SOURCE_ADAPTERS_PENDING"
   },
   "source_repo_modified": false,
   "game_replication_project_paused": true,
   "github_skill_repo": "cianasa222/-",
   "github_skill_path": ".claude/skills/pure-code-3d-game",
-  "module_index_key": "skills/pure-code-3d-game/versions/v4.9.0/MODULES.json",
+  "module_index_key": "skills/pure-code-3d-game/versions/v4.10.0/MODULES.json",
   "release_authority": "github",
   "kv_sync_status": "KV_SYNC_PENDING",
   "kv_last_confirmed_version": "4.7.0",
-  "kv_keys_note": "v4.8 and v4.9 KV paths reserved, not published; GitHub authority; last confirmed KV v4.7.0.",
-  "rollback_github_revision": "d41349a4897c8ca9797fe8a5b1aef176efa03d70"
+  "kv_keys_note": "v4.8–v4.10 KV paths reserved, not published; GitHub authority; last confirmed KV v4.7.0.",
+  "rollback_github_revision": "cdb032fffee0bec56b186c41d55cacf63f742e9d"
 }

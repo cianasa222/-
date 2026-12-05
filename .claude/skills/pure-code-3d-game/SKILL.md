@@ -3,7 +3,7 @@ name: pure-code-3d-game
 description: Develop original code-driven games across genres, dimensions, camera modes, engines, input methods and target platforms. Scope the player loop, build a playable slice, validate systems and content, preserve performance and player progress, and ship reproducible builds. Includes optional procedural Web 3D tools for characters, materials, light and shadows.
 ---
 
-# 通用代码游戏开发 · GameKit 4.9
+# 通用代码游戏开发 · GameKit 4.10
 
 保留原技能标识供已有项目定位。通用开发契约支持 2D、2.5D、3D、文字与界面驱动玩法；视角和引擎由项目选定。Node ≥20 只用于开发期契约工具。正式游戏沿用项目语言、引擎、平台构建和测试入口。
 
@@ -81,3 +81,6 @@ node tools/gamekit.mjs verify ./my-game --stage release --evidence evidence/rele
 
 ## v4.9 OpenGame：玩法与自动化试玩
 按需加载 gameplay、playtest、opengame；复用独立数学组件、引擎原生能力和真实规则。为实际玩法建立3–5项阻断不变量，种子及行为策略。工具覆盖3C、输入缓冲、相机阻尼、非人形步态、波次模拟、程序音效、开发期状态桥接与可选浏览器测试。禁止以测试替身冒充真实玩法或用 headless 代替真实 GPU/设备/视觉验收。OpenGame 仅固定上游参考，不导入素材、Mixamo、付费网关或 Studio，不限制引擎/单人；保留 Ozz 及 Agent 直连计算。GitHub 正式源，KV 待同步。详见 references/gameplay-and-feel.md、references/automated-playtest.md。
+
+## v4.10 参数自主发现与视觉防退化（强制）
+涉及可见画面、视觉质量、复现或发布，必须加载 visual-quality；用户提供目标和参考即可，Agent 自主建立参数来源/依赖账本、冻结黄金场景与独立 QA 计划、真实运行截图、客观分析、独立多模态审查、限预算修复与留出验证，最后执行不可绕过的门禁。禁止要求用户填专业参数、假装原版精确值、低质占位冒充成品、修改标准掩盖退化。未接入实际渲染/审查/目标设备一律标 PENDING，继续无依赖任务。tools/visual-quality.mjs 提供证据结构审计、坐标寻优、RGB MAE、门禁参考实现；不是完整 GPU/视觉模型运行器。现有 gamekit verify 和项目门禁继续有效。详见 references/visual-quality-engineering.md、references/v4.10-handoff.md。
