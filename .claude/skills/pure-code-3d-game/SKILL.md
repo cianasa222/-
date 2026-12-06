@@ -3,13 +3,13 @@ name: pure-code-3d-game
 description: Build and verify code-driven games and procedural game content. Use for scripted meshes, characters, vehicles, TV/computer props, shaders, terrain, water, snow and lighting. Derive and trace missing engineering parameters, run playable slices and visual regressions, and respect the existing engine and target devices.
 ---
 
-# 通用代码游戏开发 · GameKit 4.11
+# 通用代码游戏开发 · GameKit 4.12
 
 保留原技能标识供已有项目定位。通用开发契约支持 2D、2.5D、3D、文字与界面驱动玩法；视角和引擎由项目选定。Node ≥20 只用于开发期契约工具。正式游戏沿用项目语言、引擎、平台构建和测试入口。
 
 ## 纯代码默认
 
-严格 code-only：所有运行时可见、可听、可交互内容由合法算法、参数、Seed、时间生成，禁止导入或伪装外部预制网格、贴图、音频、录制动画、密集模型数组。引擎库/源码可在许可审计后复用。生成缓存可删后复算。
+在 code-only 模式：所有运行时可见、可听、可交互内容由合法算法、参数、Seed、时间生成，禁止导入或伪装外部预制网格、贴图、音频、录制动画、密集模型数组。引擎库/源码可在许可审计后复用。生成缓存可删后复算。
 
 先读 CURRENT.json 和 MODULES.json，加载本 SKILL.md、strict-procedural-world.md、environment-evidence.md；按触发条件只读对应模块和依赖。 涉及车辆、物理常量、尺寸、镜头、光照或材质反求时，先按 [参数自主发现](references/parameter-discovery.md) 生成查证任务；技术参数不转交用户填写，查不到标未知。可运行 node tools/module-router.mjs character ui 等，KV 用 CURRENT 的 immutable_version_prefix 拼接路径；upstreamOptional 只在需要时读取，不必整包加载。Bundle 保留给离线 AI。
 
@@ -19,11 +19,13 @@ description: Build and verify code-driven games and procedural game content. Use
 
 涉及程序化 Shader、冰雪水体、地形、天空或屏幕材质：加载 [procedural-shaders](references/procedural-shaders.md)，用 `node tools/shader-lab.mjs build ./shader-lab.html` 演练从来源读值、实际绑定到像素反馈。涉及电视、显示器、机箱及内部零件：加载 [procedural-hardware](references/procedural-hardware.md)，先按任务镜头与可拆需求生成参数任务。用户不必逐项描述；不要套错型号，或把原创设计假说标成原厂实测。新建默认纯代码；已经授权且明确采用 hybrid 的项目不被本技能擅自改动。
 
+Web 可玩交付加载 [web-delivery](references/web-delivery-gate.md)：用同一条 `gamekit web-accept` 验收键盘/触屏的状态变化、两份生成产物与实际资源请求。code-only 禁预制素材；hybrid 保留并核对授权资产的来源/哈希，适用于遇境。没有 iPhone 和独立视觉证据时，只能标工程通过，不作为发布签收。
+
 ## 开工读取顺序
 
 1. 读取用户需求、当前源码与交接、可运行的入口和已有测试。写明核心玩家动作、选择、反馈、一次循环如何结束或继续。先找最有可能让玩法失败的假设。
 2. 声明平台/设备、输入、时间模型、引擎、资产策略、呈现方式和预算。每个常用机位/界面单独写呈现优先级。第一人称持物、第三人称衣摆、俯视群体和棋盘文字可以属于同一项目的不同场景。无人物或无 3D 镜头的项目直接声明实际主体，如卡牌、线路或文本。
-3. 固定世界/界面单位、时钟、随机性、输入语义和事件归属。若选纯代码，记录哪些内容由何种生成器/种子重建；引擎及库版本另行固定。发布流水线核对实际打包资源、内联数据和运行时请求。采用授权外部美术的项目显式选 hybrid。
+3. 固定世界/界面单位、时钟、随机性、输入语义和事件归属。若选纯代码，记录哪些内容由何种生成器/种子重建；引擎及库版本另行固定。发布流水线核对实际打包资源、内联数据和运行时请求。采用授权外部美术或移植原作的项目显式选 hybrid；同一场景可同时保留原版资产与经验证参数，并使用原创程序化扩展。两种路线共享实际运行和不退化验收。
 4. 根据项目阶段读取 [制作流程](references/production-flow.md)。需要自动生成验收清单或存档、联机、经济、程序关卡时，参阅 [通用契约与证据](references/general-contract.md)。
 
 ## 每轮工作
@@ -43,6 +45,8 @@ node tools/gamekit.mjs init ./my-game
 # 按实际项目填写 my-game/gamekit.json。初始化只创建契约与检查工具。
 node tools/gamekit.mjs plan ./my-game --stage prototype
 node tools/gamekit.mjs check ./my-game
+# Web 工程验收（构建与回放配置参阅 web-delivery-gate.md）：
+node tools/gamekit.mjs web-accept ./my-game --config web-accept.json
 node tools/gamekit.mjs verify ./my-game --stage release --evidence evidence/release.json
 ```
 

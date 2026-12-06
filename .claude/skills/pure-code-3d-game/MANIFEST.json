@@ -1,12 +1,12 @@
 {
   "name": "pure-code-3d-game",
-  "version": "4.11.0",
+  "version": "4.12.0",
   "generated_at_cst": "2026-12-06",
-  "single_get_bundle_key": "skills/pure-code-3d-game/versions/v4.11.0/bundle.json",
-  "module_index_key": "skills/pure-code-3d-game/versions/v4.11.0/MODULES.json",
-  "bundle_sha256": "a6e21b679693d9414e5f4ae44dc9f1949a8e61647941c9f0d5fa6d735c62c5da",
-  "source_archive_prefix": "github:0ca5fc3fc52c915225e5ea59a612dcaa13adbe45 + v4.11 changes",
-  "file_count": 150,
+  "single_get_bundle_key": "skills/pure-code-3d-game/versions/v4.12.0/bundle.json",
+  "module_index_key": "skills/pure-code-3d-game/versions/v4.12.0/MODULES.json",
+  "bundle_sha256": "417825349a396ac77f8a08e0d63ec254d2febea17885134ffa4844ac74e36e39",
+  "source_archive_prefix": "github:995dbcad1b5c49663d181ecb5e89a120989dc222 + v4.12 changes",
+  "file_count": 160,
   "files": {
     "skills/pure-code-3d-game/ALGORITHMS.json": {
       "rel": "ALGORITHMS.json",
@@ -15,13 +15,13 @@
     },
     "skills/pure-code-3d-game/MODULES.json": {
       "rel": "MODULES.json",
-      "sha256": "cb945f81eb1409df4453c7f68da0cc0e1e3592863287df9688aa59eb80770e64",
-      "bytes": 12001
+      "sha256": "0d805fc88ec84041c1dac0de50761c47ef74864aaa4b4f59e75558dcc641a31e",
+      "bytes": 12510
     },
     "skills/pure-code-3d-game/SKILL.md": {
       "rel": "SKILL.md",
-      "sha256": "bfec1c49d543b4d79a317d59622b1a6cb83325d355a37a47836e634ccc309992",
-      "bytes": 9379
+      "sha256": "0f787d27035e4f9e0c185355706ed8ba805beba69be5d77702abe056d3347c96",
+      "bytes": 10063
     },
     "skills/pure-code-3d-game/examples/general-exploration.json": {
       "rel": "examples/general-exploration.json",
@@ -42,6 +42,36 @@
       "rel": "examples/hardware-television.json",
       "sha256": "aee48c573c3e1ec7c220b3177f986d54072f3e5195407ca53eccb38cd770db1d",
       "bytes": 93
+    },
+    "skills/pure-code-3d-game/examples/playable-web/build.mjs": {
+      "rel": "examples/playable-web/build.mjs",
+      "sha256": "7616be3323f448733e802f3079872ec021a9cbc4d0c7e49bc1e68f9a73413c46",
+      "bytes": 459
+    },
+    "skills/pure-code-3d-game/examples/playable-web/gamekit.json": {
+      "rel": "examples/playable-web/gamekit.json",
+      "sha256": "58dad7e2c4b38758cf0245f897a538afb84a7237fac3e9fc9e11a22ff993a9e5",
+      "bytes": 58
+    },
+    "skills/pure-code-3d-game/examples/playable-web/src/icon.css": {
+      "rel": "examples/playable-web/src/icon.css",
+      "sha256": "855ed478d247c6b331331ff5a33c91d6e3c37d0871ace9d838e41cfa97751ffd",
+      "bytes": 62
+    },
+    "skills/pure-code-3d-game/examples/playable-web/src/index.html": {
+      "rel": "examples/playable-web/src/index.html",
+      "sha256": "6223ed3a57584c3b867edb2a5c3bb50484642e3be324d1cda92259e69b4114ab",
+      "bytes": 1077
+    },
+    "skills/pure-code-3d-game/examples/playable-web/src/main.js": {
+      "rel": "examples/playable-web/src/main.js",
+      "sha256": "691e5ddcf67b9df7d1460e07d3b344bdf8b269b50b9526bb26ad2de8438e55f9",
+      "bytes": 2338
+    },
+    "skills/pure-code-3d-game/examples/playable-web/web-accept.json": {
+      "rel": "examples/playable-web/web-accept.json",
+      "sha256": "dff623f7f5bc7b3500e17c3e928c90c9ca5224b4cc10b536d110ce2e15e94307",
+      "bytes": 3157
     },
     "skills/pure-code-3d-game/examples/shader-lab/presets.json": {
       "rel": "examples/shader-lab/presets.json",
@@ -170,8 +200,8 @@
     },
     "skills/pure-code-3d-game/references/automated-playtest.md": {
       "rel": "references/automated-playtest.md",
-      "sha256": "fbf5a3a03ca100e96b350babec22886608c4f9e83f8839ae2b589465904e5800",
-      "bytes": 2007
+      "sha256": "aa07c16985e18e5accb9b46761f5978b0893246457146dd80f46a3fe557446ce",
+      "bytes": 2266
     },
     "skills/pure-code-3d-game/references/calibration.md": {
       "rel": "references/calibration.md",
@@ -220,8 +250,8 @@
     },
     "skills/pure-code-3d-game/references/install-gamekit.md": {
       "rel": "references/install-gamekit.md",
-      "sha256": "c62c51ec83b67083bcf0b95b2e446dc10a3825591ab457888ef8e26005b613f6",
-      "bytes": 1362
+      "sha256": "bd8873712de68a46d4f3f08ece0f9aabca7a6b52567517533f44177a6a7fd9fb",
+      "bytes": 1521
     },
     "skills/pure-code-3d-game/references/integration-release-4.3.0.md": {
       "rel": "references/integration-release-4.3.0.md",
@@ -358,6 +388,11 @@
       "sha256": "10074aabb1b3a8fec85e12ad2586e482b58acd68e9e4b7c81f0d6075053633aa",
       "bytes": 6632
     },
+    "skills/pure-code-3d-game/references/web-delivery-gate.md": {
+      "rel": "references/web-delivery-gate.md",
+      "sha256": "33bfb6146a9736235c5d52ba14bfc7fdc4e7513277198b81453e1dde2aa85e28",
+      "bytes": 4362
+    },
     "skills/pure-code-3d-game/references/web3d-adapter.md": {
       "rel": "references/web3d-adapter.md",
       "sha256": "f429bc60a22a73c86da3488c8c36d811f4bfe280ff8db5ac1e4d791dc5a572a8",
@@ -438,6 +473,11 @@
       "sha256": "c3cc19a5144ce15bbcef90b6fc577a2d7d680b22b0f95b5d45ab3b45f65734f6",
       "bytes": 2179
     },
+    "skills/pure-code-3d-game/tests/test_web_accept.mjs": {
+      "rel": "tests/test_web_accept.mjs",
+      "sha256": "556dbf9ae0b91d237e6cec8b73a3ff5c901eb127604703ccd5b510e153fb7ef6",
+      "bytes": 5657
+    },
     "skills/pure-code-3d-game/tools/README.md": {
       "rel": "tools/README.md",
       "sha256": "6850b79bf6ba9a05d6198d3a82a91e69c64c82fec5a6de188d20a01eff2e71fc",
@@ -450,8 +490,8 @@
     },
     "skills/pure-code-3d-game/tools/browser-playtest.mjs": {
       "rel": "tools/browser-playtest.mjs",
-      "sha256": "21222ef41a4bfcc7f08597ec779c201b9bdcd2b1e90f012864befe66d12d6dea",
-      "bytes": 4495
+      "sha256": "ef736c316bfee99df93d4f9bd377ed5902005af218759c5d2d74a6acace3db67",
+      "bytes": 7570
     },
     "skills/pure-code-3d-game/tools/character-lab.html": {
       "rel": "tools/character-lab.html",
@@ -470,8 +510,8 @@
     },
     "skills/pure-code-3d-game/tools/gamekit.mjs": {
       "rel": "tools/gamekit.mjs",
-      "sha256": "6d90cdfe3429d127cb713da19b8f447ce446bb371a0dea30a4a4eccf845fa070",
-      "bytes": 18365
+      "sha256": "0af97d318bca836ac104328041487e860378d46dde5e679a4ec2c717463d8f7e",
+      "bytes": 19610
     },
     "skills/pure-code-3d-game/tools/gameplay-kit.mjs": {
       "rel": "tools/gameplay-kit.mjs",
@@ -563,6 +603,11 @@
       "sha256": "76e5fa2f94d2f67c7fe996576faf2b27c8bf9a61aac52b076ae36eac4442b9ad",
       "bytes": 2709
     },
+    "skills/pure-code-3d-game/tools/state-expectation.mjs": {
+      "rel": "tools/state-expectation.mjs",
+      "sha256": "cc8b7b0e283b4fbc31f48ff0ff4c56f891a23aac3a07ce271b5698549329138d",
+      "bytes": 2153
+    },
     "skills/pure-code-3d-game/tools/vfx-kit.mjs": {
       "rel": "tools/vfx-kit.mjs",
       "sha256": "14f6a5c59019496d6b89cec99a5eacbfb8e87b1fdd221f4a92115335ec8a883f",
@@ -577,6 +622,11 @@
       "rel": "tools/wardrobe.mjs",
       "sha256": "d2fa8393021f9301056e890eccbe54d3086a0c59ce99ced2b6506ba5ff1a3637",
       "bytes": 4115
+    },
+    "skills/pure-code-3d-game/tools/web-accept.mjs": {
+      "rel": "tools/web-accept.mjs",
+      "sha256": "0e2406d03769c6eab899f16bfdb1ddcc1d078ee631df889a7c01264d82ec0fa3",
+      "bytes": 9693
     },
     "skills/pure-code-3d-game/upstream/raea-skills/9bdd09701b0ad3ad9b5d82ea5697fdbb03ab5add/LICENSE": {
       "rel": "upstream/raea-skills/9bdd09701b0ad3ad9b5d82ea5697fdbb03ab5add/LICENSE",
@@ -760,14 +810,15 @@
     }
   },
   "validation": {
-    "node_tests": "138/138 PASS on Node 24.22.3",
-    "skill_discovery": "CODEX_APP_SERVER_SKILLS_LIST_PASS; isolated repo skill; no live model generation",
-    "browser_playtest": "CHROMIUM_SWIFTSHADER_SHADER_LAB_PASS; ice/snow/water, 21 uniform/temporal probes respond and fixed-state pixel replay identical",
-    "independent_visual_review": "NOT_RUN",
-    "real_iphone_safari": "NOT_RUN",
-    "production_game_validation": "PROJECT_SPECIFIC_NOT_RUN",
-    "hardware_examples": "PLANNERS_EXECUTED; television and internal computer parameter graph; not 3D hardware outputs",
-    "local_parameters": "REAL_JSON_READ_AND_SHA256; exact source classification depends on declared provenance",
+    "node_tests": "143/143 on Node 24.22.3 including 3 real Chromium browser cases",
+    "skill_discovery": "CODEX_APP_SERVER_SKILLS_LIST_PASS in an isolated repo with the unpacked release",
+    "browser_playtest": "CHROMIUM_PASS desktop-keyboard and mobile touch emulation; verifies a deliberately broken gate fails",
+    "code_only": "SOURCE_AND_EMITTED_ASSET_SCAN; foreign emitted PNG and divergent repeat output rejected",
+    "hybrid": "AUTHORIZED_MOUNT observed by the browser; altered SHA-256 refused; not a Sky release",
+    "shader_sample": "4.11 historical Chromium software pass, not iPhone or native game parity",
+    "real_iphone_safari": "PENDING",
+    "independent_visual_review": "PENDING",
+    "production_game_validation": "PENDING_PER_PROJECT",
     "kv_sync": "NOT_PUBLISHED"
   }
 }

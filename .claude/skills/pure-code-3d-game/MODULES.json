@@ -1,5 +1,5 @@
 {
-  "version": "4.11.0",
+  "version": "4.12.0",
   "core": [
     "SKILL.md",
     "references/strict-procedural-world.md",
@@ -281,7 +281,8 @@
       "trigger": "playtest, capture, replay, screenshots, browser, regression, runtime hook",
       "files": [
         "references/automated-playtest.md",
-        "tools/browser-playtest.mjs"
+        "tools/browser-playtest.mjs",
+        "tools/state-expectation.mjs"
       ]
     },
     "opengame": {
@@ -344,6 +345,20 @@
         "references/procedural-hardware.md",
         "examples/hardware-television.json",
         "examples/hardware-computer.json"
+      ]
+    },
+    "web-delivery": {
+      "depends": [
+        "web3d",
+        "playtest"
+      ],
+      "trigger": "playable Web delivery, release gate, code-only, hybrid, authorized R2 assets, 光遇移植, 纯代码, 挂载资产, 真试玩",
+      "files": [
+        "references/web-delivery-gate.md",
+        "tools/state-expectation.mjs",
+        "tools/web-accept.mjs",
+        "examples/playable-web/web-accept.json",
+        "examples/playable-web/build.mjs"
       ]
     }
   }

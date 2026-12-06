@@ -184,9 +184,10 @@ import {makeGame} from '../game/runtime.mjs';\nconst config=JSON.parse(fs.readFi
   'tasks/example-character.json': JSON.stringify({ id: 'character-001', baseRevision: 'BASE_SHA_REQUIRED', allowedPaths: ['game/actor.mjs', 'character/**', 'lab/**'], forbiddenPaths: ['game/runtime.mjs', 'game/world.mjs'] }, null, 2) + '\n',
   'README.md': '# Procedural GameKit starter (NOT a finished 3D game)\n\nThis is a **headless compositional skeleton**. It deliberately does not claim to render WebGPU characters or satisfy the visual acceptance gate. Replace the actor with validated Character Lab output, implement a real renderer and collect GPU screenshots before release.\n\nRun `node --test` then `node tools/gamekit.mjs check .`. Use `verify . --evidence path/to/evidence.json` only after actual hardware/browser evidence is collected.\n',
 };
+const webTools=['browser-playtest.mjs','state-expectation.mjs','procedural-gate.mjs','web-accept.mjs'];
 function init() {
   assert(!exists(path.join(root, 'gamekit.json')), 'Target already initialized; refusing overwrite');
-  const outputs=[...Object.keys(TEMPLATE),'quality-contract.json','tools/gamekit.mjs','tools/quality-example.json','tools/quality-contract.mjs','tools/production.mjs'];
+  const outputs=[...Object.keys(TEMPLATE),'quality-contract.json','tools/gamekit.mjs','tools/quality-example.json','tools/quality-contract.mjs','tools/production.mjs',...webTools.map(n=>'tools/'+n)];
   for(const name of outputs)assert(!exists(inside(name)),'Refusing to replace '+name);
   fs.mkdirSync(root, { recursive: true });
   for (const [rel, content] of Object.entries(TEMPLATE)) {
@@ -194,7 +195,7 @@ function init() {
   }
   const tool = inside('tools/gamekit.mjs');
   fs.mkdirSync(path.dirname(tool), { recursive: true }); fs.copyFileSync(new URL(import.meta.url), tool);
-  for(const name of ['quality-contract.mjs','quality-example.json','production.mjs']) {
+  for(const name of ['quality-contract.mjs','quality-example.json','production.mjs',...webTools]) {
     const output=inside('tools/'+name);
     if(name.endsWith('.json')) fs.copyFileSync(new URL('./'+name,import.meta.url),inside('quality-contract.json'));
     fs.copyFileSync(new URL('./'+name,import.meta.url),output);
@@ -209,15 +210,28 @@ const flag = (name, fallback) => {
   return options[index+1];
 };
 function initGeneral(contract) {
-  const destinations=['gamekit.json','tools/gamekit.mjs','tools/quality-contract.mjs','tools/production.mjs','tools/quality-example.json'];
+  const destinations=['gamekit.json','tools/gamekit.mjs','tools/quality-contract.mjs','tools/production.mjs','tools/quality-example.json',...webTools.map(n=>'tools/'+n)];
   for(const name of destinations)assert(!exists(inside(name)),'Refusing to replace '+name);
   fs.mkdirSync(inside('tools'),{recursive:true});
   for(const name of destinations.slice(1))fs.copyFileSync(new URL('./'+path.basename(name),import.meta.url),inside(name));
   fs.writeFileSync(inside('gamekit.json'),JSON.stringify(contract,null,2)+'\n');
   console.log('Created project contract draft. Fill loop, runtime and targets, then run plan.');
 }
+async function runWebConfig(file){
+  assert(file,'Supply --config <file> for web-accept or --web-config <file> for verify');
+  const {webAccept}=await import('./web-accept.mjs');
+  const config=readJSON(inside(file)), result=await webAccept(root,config);
+  assert(result.status==='ENGINEERING_PASS',result.error+' ('+config.evidenceDir+'/web-accept.json)');
+  return {status:result.status,assetMode:result.assetMode,device:result.device,independentVisual:result.independentVisual,evidence:config.evidenceDir+'/web-accept.json'};
+}
+async function verifyWebIfConfigured(project){
+  const config=flag('--web-config',null);
+  if(!config&&project.webAcceptanceRequired!==true)return null;
+  return runWebConfig(config);
+}
 try {
-  if(command==='init'){
+  if(command==='web-accept')console.log(JSON.stringify(await runWebConfig(flag('--config',null)),null,2));
+  else if(command==='init'){
     const profile=flag('--profile','general');
     assert(profile==='general'||profile==='web3d','Unknown profile');
     if(profile==='general')initGeneral((await import('./production.mjs')).draftContract());
@@ -236,7 +250,8 @@ try {
         const rev=spawnSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'});
         assert(rev.status===0,'A Git revision is required to verify captured evidence');
         const result=verifyProduction(project,readJSON(inside(file)),stage,inside,rev.stdout.trim());
-        console.log(JSON.stringify({gate:'production-evidence',...result,task},null,2));
+        const web=await verifyWebIfConfigured(project);
+        console.log(JSON.stringify({gate:'production-evidence',...result,task,...(web?{web}:{})},null,2));
       }else console.log(JSON.stringify({gate:'project-contract',planned:rows.length,task},null,2));
     }
   }
@@ -244,7 +259,8 @@ try {
     const { p, mods } = validateConfig();
     const task = checkTask();
     const evidence = command === 'verify' ? verifyEvidence(p) : null;
-    console.log(JSON.stringify({ status: 'PASS', gate: command === 'verify' ? 'release-evidence-checked' : 'architecture-only', modules: mods.map(m => m.id), task, evidence }, null, 2));
-  } else if (command === 'help') console.log('node gamekit.mjs init <dir> [--profile general|web3d] | plan <dir> [--stage prototype|slice|release] | check <dir> [--task tasks/x.json --changed path...] | verify <dir> --evidence evidence.json');
+    const web = command === 'verify' ? await verifyWebIfConfigured(p) : null;
+    console.log(JSON.stringify({ status: 'PASS', gate: command === 'verify' ? 'release-evidence-checked' : 'architecture-only', modules: mods.map(m => m.id), task, evidence, ...(web?{web}:{}) }, null, 2));
+  } else if (command === 'help') console.log('node gamekit.mjs init <dir> [--profile general|web3d] | plan <dir> [--stage prototype|slice|release] | check <dir> [--task tasks/x.json --changed path...] | verify <dir> --evidence evidence.json [--web-config config.json] | web-accept <dir> --config config.json');
   else error('Unknown command: ' + command);
 } catch (e) { console.error('GAMEKIT GATE FAIL:', e.message); process.exitCode = 1; }

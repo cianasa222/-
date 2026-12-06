@@ -1,0 +1,174 @@
+{
+  "schema": "gamekit-web-accept-v1",
+  "assetMode": "code-only",
+  "sourceRoots": [
+    "src"
+  ],
+  "buildDir": "dist",
+  "rebuildDir": "dist-repeat",
+  "entry": "index.html",
+  "evidenceDir": "evidence/web-smoke",
+  "executablePath": "/path/to/chrome",
+  "viewports": [
+    {
+      "width": 960,
+      "height": 640,
+      "gamekitInput": "desktop"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "hasTouch": true,
+      "gamekitInput": "touch"
+    }
+  ],
+  "steps": [
+    {
+      "on": "desktop",
+      "type": "key",
+      "key": "ArrowRight",
+      "expect": [
+        {
+          "pointer": "/player/x",
+          "value": 1,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "touch",
+      "type": "tapSelector",
+      "selector": "#move",
+      "expect": [
+        {
+          "pointer": "/player/x",
+          "value": 1,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "desktop",
+      "type": "key",
+      "key": "ArrowRight",
+      "expect": [
+        {
+          "pointer": "/player/x",
+          "value": 1,
+          "op": "eq"
+        },
+        {
+          "pointer": "/blocked",
+          "value": 1,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "touch",
+      "type": "tapSelector",
+      "selector": "#move",
+      "expect": [
+        {
+          "pointer": "/player/x",
+          "value": 1,
+          "op": "eq"
+        },
+        {
+          "pointer": "/blocked",
+          "value": 1,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "desktop",
+      "type": "key",
+      "key": "e",
+      "expect": [
+        {
+          "pointer": "/gate/open",
+          "value": true,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "touch",
+      "type": "tapSelector",
+      "selector": "#gate",
+      "expect": [
+        {
+          "pointer": "/gate/open",
+          "value": true,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "desktop",
+      "type": "key",
+      "key": "ArrowRight",
+      "expect": [
+        {
+          "pointer": "/player/x",
+          "value": 2,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "touch",
+      "type": "tapSelector",
+      "selector": "#move",
+      "expect": [
+        {
+          "pointer": "/player/x",
+          "value": 2,
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "desktop",
+      "type": "key",
+      "key": "l",
+      "expect": [
+        {
+          "pointer": "/lighting",
+          "value": "dusk",
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "on": "touch",
+      "type": "tapSelector",
+      "selector": "#light",
+      "expect": [
+        {
+          "pointer": "/lighting",
+          "value": "dusk",
+          "op": "eq",
+          "changed": true
+        }
+      ]
+    },
+    {
+      "type": "burst",
+      "count": 3,
+      "intervalMs": 65
+    }
+  ]
+}
+
