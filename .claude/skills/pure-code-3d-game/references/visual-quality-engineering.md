@@ -15,7 +15,18 @@
 按影响和严重度定位：几何/坐标 -> 纹理采样/色彩空间 -> 材质/光照 -> 混合/后处理 -> 动画/相机/UI。建立单变量实验并保留原图，先定位公式/状态错误而非盲目调参。optimize 提供有界坐标搜索；evaluate 由实际渲染适配器返回 loss, feasible, evidence，约束功能、性能和物理合法性；锁定值不变。候选保留训练与留出证据；可采用项目自选 Optuna/CMA-ES 等，但不增加强制依赖。限制迭代、时间、算力，失败回滚到最后通过版本；保存负面实验、根因、修复、复现步骤和回归用例，后续 Agent 必须检索。禁止把低质量占位替换高质量实现，禁止通过降低画质预算或禁用功能通过门禁。
 
 ## 5. 质量门禁与项目接入
-在 gamekit check/verify 之外增加独立阻断步骤：调用 auditParameters 与 visualGate，只有 EVIDENCE_PASS 且真实文件校验、独立审查与原有功能/发布门禁同时通过才可签收。FAIL 或 PENDING 不允许声称视觉完成；不能绕开。报告要求 planId, baselineRevision, referenceRevision, build, developer, reviewer, cases；case 要求 id, build, contextHash, capture, captureHash, reviewEvidence, synthetic:false, actualTarget:true, independentReview:true, defects, reviewPass, functionalPass, metrics；release 还需 realGpuVerified, deviceVerified, performancePass。运行器应验证真实文件与哈希，不只信 JSON 布尔值。模块没有自动调用视觉模型、GPU、参考抓取或项目 CI 的能力；接入项目时由 Agent 实际实现并验证适配器，当前证据通过只代表结构检查，不能替代最终验收。新增可执行函数位于 tools/visual-quality.mjs，单测 tests/test_visual_quality.mjs。先完成能代表最终品质的垂直切片，门禁通过后再扩大范围。
+在 gamekit check/verify 之外，用实际文件核验入口 verifyVisualEvidence（见下文）作为视觉证据门禁。visualGate 只检查结构，成功结果是 STRUCTURE_PASS，不能当验收。报告要绑定冻结计划、真实构建、原始截图、独立审查和数值证据。签收仍需独立审查、功能与发布门禁。模块不自动启动渲染器、视觉模型、目标设备或项目 CI。
 
 ## 6. Hill Pass Trail 工程借鉴
 参考 https://github.com/MatikaneMeika/Hillpasstrail 的 AGENTS、SPEC_LOCK、VERTICAL_SLICES、PITFALLS_FROM_GIT 思路，采用自主参数证据、冻结契约、切片验收、错误知识库、防退化；不移植赛车代码/资产，不把赛车参数作为通用游戏标准。上游源码复用需另行固定提交和许可证审计，本次仅吸收一般工程方法。
+
+## 可执行证据核验和计划锁定
+
+计划冻结时运行 plan-hash，记录 SHA-256 到独立的任务记录或受保护的 CI 输入。不能让提交候选报告的人同时用改过的计划更新这个值。预期构建标识从构建流程读取，不从报告自报字段复制。之后运行：
+
+    node tools/visual-quality.mjs plan-hash evidence/plan.json
+    node tools/visual-quality.mjs verify evidence/plan.json evidence/report.json . "$LOCKED_PLAN_SHA256" "$BUILD_ID" --release
+
+非发布实验不传 --release。发布必须用 release=true 计划；报告除了 GPU/设备/性能状态，还需 performanceEvidence.path/sha256。每个机位要有 capture/captureHash 和 reviewEvidence/reviewHash，路径相对于统一证据根，所有哈希为 64 位小写 SHA-256。核验器会实际读文件、校验字节和完整 8 位 RGB/RGBA PNG 图像（复用正式旧门禁解析器），拒绝越界路径、重复机位、重复指标及和冻结计划/指定构建不符的报告。缺文件是 PENDING；文件被换掉或计划被改是 FAIL。EVIDENCE_PASS 只证明记录与实际文件相符，不证明设备身份、截图拍摄过程或审查独立性，仍不得与 ACCEPTED 混用。
+
+项目自行调研参数，启用 auditParameters(entries, {requireResearchTrail:true}) 保存每个参数的 attempts（source、result）。查不到记 unknown/null；不能标 exactOriginal，不能上锁。尝试记录不证明真的访问过来源，审查时读回具体出处。现有调参器只算不同的候选，预算限制实际 evaluate 次数；仍保留失败、未改动及回退基准。

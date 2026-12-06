@@ -1,6 +1,7 @@
 // Project thresholds are authored before tuning. Observations come from the game or capture harness.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {inflateSync} from 'node:zlib';
 import fs from 'node:fs';
 
 const positive = x => Number.isFinite(x) && x > 0;
@@ -131,4 +132,23 @@ export function stageKeys(graph,resolveFile) {
   }
   for(const id of stages.keys())visit(id);
   return Object.fromEntries(done);
+}
+
+// Shared by the legacy release gate and visual-quality file verifier.
+export function parseEvidencePng(b, label = 'capture') {
+  assert(Buffer.isBuffer(b) && b.length >= 33 && b.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')), `Invalid PNG: ${label}`);
+  assert(b.readUInt32BE(8) === 13 && b.toString('ascii', 12, 16) === 'IHDR', `Missing PNG IHDR: ${label}`);
+  const width=b.readUInt32BE(16), height=b.readUInt32BE(20);
+  assert(width>0 && height>0 && width*height<=24000000 && b[24]===8 && [2,6].includes(b[25]) && b[28]===0,'Use non-interlaced 8-bit RGB/RGBA captures');
+  const chunks=[]; let ended=false;
+  for(let off=8;off+12<=b.length;) {
+    const size=b.readUInt32BE(off), tag=b.toString('ascii',off+4,off+8);
+    assert(off+12+size<=b.length,'Truncated PNG');
+    if(tag==='IDAT') chunks.push(b.subarray(off+8,off+8+size));
+    off+=12+size;
+    if(tag==='IEND'){ ended=size===0 && off===b.length; break; }
+  }
+  const bytes=height*(1+width*(b[25]===2?3:4));
+  assert(ended && chunks.length && inflateSync(Buffer.concat(chunks),{maxOutputLength:bytes}).length===bytes,'Incomplete screenshot pixels');
+  return { width,height,hash:createHash('sha256').update(b).digest('hex') };
 }
