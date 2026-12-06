@@ -1,5 +1,5 @@
 {
-  "version": "4.10.0",
+  "version": "4.11.0",
   "core": [
     "SKILL.md",
     "references/strict-procedural-world.md",
@@ -316,6 +316,34 @@
         "references/parameter-discovery.md",
         "tools/parameter-discovery.mjs",
         "tests/test_parameter_discovery.mjs"
+      ]
+    },
+    "procedural-shaders": {
+      "depends": [
+        "parameter-discovery",
+        "visual-quality"
+      ],
+      "trigger": "procedural shader, GPU material, GLSL, water, snow, ice, terrain, sky, screen material, 程序化材质, 着色器",
+      "files": [
+        "references/procedural-shaders.md",
+        "tools/parameter-source.mjs",
+        "tools/shader-lab.mjs",
+        "examples/shader-lab/surface.frag",
+        "examples/shader-lab/runtime.js",
+        "examples/shader-lab/presets.json",
+        "examples/shader-lab/sources.json"
+      ]
+    },
+    "procedural-hardware": {
+      "depends": [
+        "parameter-discovery",
+        "geometry"
+      ],
+      "trigger": "procedural props, television, monitor, computer, teardown, case, 电视, 显示器, 电脑, 硬件建模, 拆解",
+      "files": [
+        "references/procedural-hardware.md",
+        "examples/hardware-television.json",
+        "examples/hardware-computer.json"
       ]
     }
   }

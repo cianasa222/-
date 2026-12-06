@@ -1,0 +1,27 @@
+{
+  "ice": {
+    "amplitudeMm": 18,
+    "wavelength": 0.38,
+    "roughness": 0.17,
+    "exposure": 1.13,
+    "ior": 1.309,
+    "seed": 1.12
+  },
+  "snow": {
+    "amplitudeMm": 12,
+    "wavelength": 0.23,
+    "roughness": 0.74,
+    "exposure": 0.93,
+    "ior": 1.25,
+    "seed": 2.05
+  },
+  "water": {
+    "amplitudeMm": 53,
+    "wavelength": 1.13,
+    "roughness": 0.23,
+    "exposure": 1.15,
+    "ior": 1.333,
+    "seed": 4.11
+  }
+}
+

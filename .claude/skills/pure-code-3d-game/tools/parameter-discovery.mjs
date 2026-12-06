@@ -42,6 +42,30 @@ const wetOptics=[
  task('water.absorption','m⁻¹',['water.depth'],'项目色彩/吸收参数或适用介质数据，最后有界拟合','浅深连续性和色偏，多机位'),
  task('water.wave-time-state','s',[],'原资产/当前工程波形、法线、岸边泡沫和相位数据，不能只锁一个 t','前进/回卷连续帧、无采样方向或色域错配','group'),
 ];
+const PANEL='该机型或目标时期的厂商面板规格、尺寸图和接口图；不跨型号套值';
+const CHASSIS='指定型号的厂商维护手册、装配图和零件尺寸；原创由组件约束求解';
+const tv=[
+ task('tv.panel.technology','enum',[],PANEL,'分辨 LCD/OLED/CRT；不要混用扫描、背光与像素模型','design-or-text'),
+ task('tv.panel.diagonal','m',[],PANEL,'镜头中以已知尺度检查有效显示区'),
+ task('tv.panel.aspect','1',[],PANEL,'可视区域宽高比不含边框'),
+ task('tv.panel.active-size','m',['tv.panel.diagonal','tv.panel.aspect'],'从对角线与宽高比推导宽高','与厂商标记的有效区交叉验证','derive'),
+ task('tv.panel.raster','px',['tv.panel.technology'],PANEL,'核对源分辨率和信号缩放','group'),
+ task('tv.panel.subpixel','layout',['tv.panel.technology','tv.panel.raster','tv.panel.active-size'],PANEL+'，未知不要假定 RGB 条纹','近景可见、中远景无摩尔纹','group'),
+ task('tv.panel.optical-response','curve',['tv.panel.technology'],PANEL+' 或实测白场、黑位、斜视和玻璃反光；原创单独标设计','关机、白场与暗场的角度对比','group'),
+ task('tv.cabinet','m',['tv.panel.active-size'],PANEL,'边框、深度、底座、散热口和接口位置的前侧后视图','group'),
+ task('tv.display-content','recipe',['tv.panel.raster'],'取当前场景用途，程序化生成开机图或输入源，不导入影视片段','独立控制内容和玻璃高光，遮罩无溢出','group')
+];
+const pc=[
+ task('pc.chassis-envelope','m',[],CHASSIS,'外框尺寸、前后接口、外部散热和面板姿态','group'),
+ task('pc.form-factor','enum',['pc.chassis-envelope'],CHASSIS,'台式机、紧凑型与一体机不混用','design-or-text'),
+];
+const pcInternal=[
+ task('pc.board.mounts','m',['pc.form-factor'],CHASSIS,'板面坐标、螺丝与机箱孔位对齐','group'),
+ task('pc.board.components','layout',['pc.board.mounts'],CHASSIS,'插槽排布、扩展卡、电源与散热器都可定位','group'),
+ task('pc.cooling.air-path','layout',['pc.chassis-envelope','pc.board.components'],CHASSIS,'可见的进/出风口、风扇方向和无阻塞通道；不冒充热仿真','group'),
+ task('pc.cable.endpoints','layout',['pc.board.components'],CHASSIS,'两端接头、插接方向、弯曲空间和风扇避让','group'),
+ task('pc.service.removal','sequence',['pc.board.components','pc.cooling.air-path','pc.cable.endpoints'],CHASSIS,'盖板、显卡、风扇可动件取出路径无穿插；几何不是电子原理图','group'),
+];
 const ladder=[
  {rank:1,when:'reference',source:'已授权的原文件、运行态捕获、项目当前基线和官方型号资料'},
  {rank:2,when:'reference',source:'与版本/工况匹配的合法实测，保留截图、日志或原始记录'},
@@ -49,13 +73,13 @@ const ladder=[
  {rank:4,when:'missing or mathematically linked',source:'统一单位与坐标，再按可复算公式推导或多参考反求'},
  {rank:5,when:'still unavailable and not locked',source:'冻结机位和验收范围，有界扫描或选可逆临时值，标拟合/暂估'},
 ];
-export function planParameterDiscovery({profile,goal,reference=null,vehicleModel='arcade',wet=false,extra=[]}={}) {
- if(!['vehicle','render','custom'].includes(profile)||!string(goal)||!Array.isArray(extra)||
-    extra.length>256||!['arcade','dynamic'].includes(vehicleModel)||typeof wet!=='boolean')throw Error('invalid parameter discovery brief');
+export function planParameterDiscovery({profile,goal,reference=null,vehicleModel='arcade',wet=false,inspectInternals=false,extra=[]}={}) {
+ if(!['vehicle','render','television','computer','custom'].includes(profile)||!string(goal)||!Array.isArray(extra)||
+    extra.length>256||!['arcade','dynamic'].includes(vehicleModel)||typeof wet!=='boolean'||typeof inspectInternals!=='boolean')throw Error('invalid parameter discovery brief');
  if(profile==='custom'&&!extra.length)throw Error('add the project-specific observable quantities before searching');
  if(reference!==null&&(!(typeof reference==='object'&&!Array.isArray(reference))||!string(reference.name)))throw Error('invalid reference');
  const todo=profile==='vehicle'?[...vehicle,...(vehicleModel==='dynamic'?vehicleDynamics:[])]
-  :profile==='render'?[...rendering,...(wet?wetOptics:[])]:[];
+  :profile==='render'?[...rendering,...(wet?wetOptics:[])]:profile==='television'?[...tv]:profile==='computer'?[...pc,...(inspectInternals?pcInternal:[])]:[];
  const nodes=new Map();
  for(const n of [...todo,...extra]){
   if(!n||!string(n.id)||nodes.has(n.id)||!string(n.unit)||!Array.isArray(n.depends)||!n.depends.every(string)||!string(n.find)||!string(n.validate))throw Error('invalid or duplicate parameter '+n?.id);

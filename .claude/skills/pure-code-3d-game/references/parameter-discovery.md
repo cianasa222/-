@@ -10,7 +10,7 @@
        node tools/parameter-discovery.mjs plan brief.json
        node tools/parameter-discovery.mjs tire 235/45R18
 
-   车辆 brief 示例：{"profile":"vehicle","goal":"可在手机网页驾驶的街机轿跑"}。需要真实载荷和悬挂仿真才加 vehicleModel:"dynamic"。渲染 brief 示例：{"profile":"render","goal":"复现参考中运动的岸边浅水","wet":true}。可用 extra 添加项目节点，依赖缺失、重复或成环会明确失败。成组参数拆成带单位的标量分量或由项目适配器验证，不把一条曲线当一个数。
+   车辆 brief 示例：{"profile":"vehicle","goal":"可在手机网页驾驶的街机轿跑"}。需要真实载荷和悬挂仿真才加 vehicleModel:"dynamic"。渲染 brief 示例：{"profile":"render","goal":"复现参考中运动的岸边浅水","wet":true}。电视/电脑分别可用 television/computer，明确看内构时启用 inspectInternals；详见 [设备建模](procedural-hardware.md)。可用 extra 添加项目节点，依赖缺失、重复或成环会明确失败。成组参数拆成带单位的标量分量或由项目适配器验证，不把一条曲线当一个数。
 3. 按序查：授权源/版本/实机记录 → 同工况官方规格或可信原始测量 → 标准、论文、成熟源码 → 统一单位后推导 → 同机位多约束反求／有界拟合。每查完一处写来源、页/路径或提交、读取值、单位、有效范围及失败原因。拿不出授权运行态，就标真的缺失，可做有界近似，不编一个「原版精确值」。
 4. 单独区分基本常量、目标物件规范、可推导量、设备实测量和主观美术/手感。物理常量只在模型适用时采用：关卡重力优先读既有引擎，标准地球重力不是所有玩法的默认值。物理不能决定曝光和车漆粗糙度；参考帧也不能唯一反推出所有参数。
 5. 先做一条实际运行的验证路径，再用未参与调参的机位或回放复核。车辆至少检查同尺度三视图、起步刹车转弯、轮位接触；渲染锁相机、光照源、色彩空间和版本，分开查看材质、亮暗和连续帧。结果交回参数账本，用 auditParameters(...,{requireResearchTrail:true}) 检查搜索记录；未经验证的拟合不能偷换掉原版值。中途失败明确仍能做哪些，不把专业责任推给用户。
@@ -23,4 +23,4 @@
 - NIST 英寸与米：https://www.nist.gov/system/files/documents/2024/01/14/NIST%20HB%2044%202024%20Appendix%20C%20General%20Tables%20of%20Units%20of%20Measurement.pdf#page=10
 - Khronos glTF 2.0 基色与材质纹理语义：https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html
 
-工具只生成调查计划并执行内置可复算公式；搜索、授权原件核对与真实采样，仍由执行该任务的 Agent 用可用工具落实。不能称它已经自动取得所有参数。
+规划器只生成调查计划与内置公式。授权的本地 JSON 标量可由 [来源适配器](procedural-shaders.md) 真读取并校验哈希、单位和冲突；网络搜索、二进制和设备采样仍由执行 Agent 或项目适配器落实。

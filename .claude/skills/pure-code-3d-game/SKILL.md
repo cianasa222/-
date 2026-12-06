@@ -1,13 +1,13 @@
 ---
 name: pure-code-3d-game
-description: Develop original code-driven games across genres, dimensions, camera modes, engines, input methods and target platforms. Scope the player loop, build a playable slice, validate systems and content, preserve performance and player progress, and ship reproducible builds. Includes optional procedural Web 3D tools for characters, materials, light and shadows.
+description: Build and verify code-driven games and procedural game content. Use for scripted meshes, characters, vehicles, TV/computer props, shaders, terrain, water, snow and lighting. Derive and trace missing engineering parameters, run playable slices and visual regressions, and respect the existing engine and target devices.
 ---
 
-# 通用代码游戏开发 · GameKit 4.10
+# 通用代码游戏开发 · GameKit 4.11
 
 保留原技能标识供已有项目定位。通用开发契约支持 2D、2.5D、3D、文字与界面驱动玩法；视角和引擎由项目选定。Node ≥20 只用于开发期契约工具。正式游戏沿用项目语言、引擎、平台构建和测试入口。
 
-## v4.4 · 通用纯代码研发最高约束
+## 纯代码默认
 
 严格 code-only：所有运行时可见、可听、可交互内容由合法算法、参数、Seed、时间生成，禁止导入或伪装外部预制网格、贴图、音频、录制动画、密集模型数组。引擎库/源码可在许可审计后复用。生成缓存可删后复算。
 
@@ -16,6 +16,8 @@ description: Develop original code-driven games across genres, dimensions, camer
 质量底线不是艺术风格：Cold Smoke 的 SDF 雪装、藏脸、成人比例和相机是可选配方，不是通用限制。依据 brief 自动选 SDF、CSG、loft、参数曲面、实体布尔等；人物由 RigRecipe、骨骼层级、IK、蒙皮、动作意图生成；允许面部、非人形和风格化，禁止粗糙占位冒充精细成品。详见 references/algorithm-routing.md、references/rig-motion-kit.md。
 
 开工能力分级 L0–L4；无 GPU 不阻止开发，只标 VISUAL_PENDING/PERF_PENDING 并交接。只重测受影响模块，证据有效则复用；最终 ACCEPTED 仍须真实目标验收，不能用静态或合成证据冒充。
+
+涉及程序化 Shader、冰雪水体、地形、天空或屏幕材质：加载 [procedural-shaders](references/procedural-shaders.md)，用 `node tools/shader-lab.mjs build ./shader-lab.html` 演练从来源读值、实际绑定到像素反馈。涉及电视、显示器、机箱及内部零件：加载 [procedural-hardware](references/procedural-hardware.md)，先按任务镜头与可拆需求生成参数任务。用户不必逐项描述；不要套错型号，或把原创设计假说标成原厂实测。新建默认纯代码；已经授权且明确采用 hybrid 的项目不被本技能擅自改动。
 
 ## 开工读取顺序
 
@@ -67,20 +69,10 @@ node tools/gamekit.mjs verify ./my-game --stage release --evidence evidence/rele
 技能维护见 references/skill-maintenance.md；上游官方资料见 integrations/raea-gamekit/UPSTREAM.md。
 
 
-## v4.6 ComputeKit Agent 自主算力调度
+## 按任务补充加载
 
-用户指定不部署独立网关、Cloudflare 计算调度或看门狗。按需加载 compute 模块；Agent 直接用自身已授权的 Colab CLI/MCP 或本地工具，在预算内选择最低成本的可用后端。优先一次性任务，集中执行后立即释放并核验；不跨工具调用、模型思考或用户等待保留付费 Runtime。无实际连接则继续可用研发；清理不明则停止该 Agent 新付费申请并报告手动回收，硬断线风险不能保证消除。KV 仅作既有技能分发。详见 references/compute-kit.md。
+- 外部算力先读 [ComputeKit](references/compute-kit.md)：现有授权内一次性直连，不部署独立计算网关；释放并核验后如实报告。
+- 参数与视觉任务加载 [visual-quality](references/visual-quality-engineering.md)：固定验收，不降低阈值；必须有实际运行、可复查证据与独立审查才能声明对应验收。目标设备缺席标待验。
+- 骨骼、动作、物理与特效按 `MODULES.json` 路由现有组件，第三方库非默认依赖。Web 试玩先读 [自动化试玩](references/automated-playtest.md)。具体项目的生产游戏、设备性能与体验验收不由样例代替。
+- 安装、离线加载及版本核验见 [安装说明](references/install-gamekit.md)。发行说明见 [历史记录](references/release-history-through-4.10.md)。GitHub 是正式版本源；KV 是否同步以 CURRENT 回读为准。
 
-## v4.7 算法注册库与跨引擎组件
-
-涉及成熟算法复用，按需加载 registry、motion、physics、vfx、engines 模块；ALGORITHMS.json 固定上游仓库提交和源码路径。优先现有兼容库/原生接口，不盲目迁移引擎。独立参考组件实现语义映射/局部四元数重定向、Verlet+XPBD 点链、固定时间步、种子化粒子及曲线。它们是基础组件，不是完整人物、布料、GPU 特效或 ECS；真实画面与设备必须独立验收。GPL 源只参考一般方法，保留第三方许可；严格纯代码不变。ComputeKit v4.6 Agent 直连策略保持不变。
-
-## v4.8 轻量动画运行时与 Ozz
-
-涉及骨骼动画采样、混合、FK、性能时加载 animation。默认纯 JS/TS 或现有引擎动画 API；按性能证据选择可选 Ozz C++/WASM 本地计算库，无服务器、无强制依赖、无迁移引擎。AnimationRuntime 提供生成式 clip、插值、掩码混合和层级矩阵参考实现；Ozz 固定源码/许可、适配边界及端到端基准见 references/animation-runtime.md。不得导入预制动画，生成缓存须可复算。Ozz 编译/绑定未实现，不冒充提速。GitHub 为正式版本源；KV 限额时标 KV_SYNC_PENDING，不阻塞发布、不查询 KV；恢复后单独校验同步。
-
-## v4.9 OpenGame：玩法与自动化试玩
-按需加载 gameplay、playtest、opengame；复用独立数学组件、引擎原生能力和真实规则。为实际玩法建立3–5项阻断不变量，种子及行为策略。工具覆盖3C、输入缓冲、相机阻尼、非人形步态、波次模拟、程序音效、开发期状态桥接与可选浏览器测试。禁止以测试替身冒充真实玩法或用 headless 代替真实 GPU/设备/视觉验收。OpenGame 仅固定上游参考，不导入素材、Mixamo、付费网关或 Studio，不限制引擎/单人；保留 Ozz 及 Agent 直连计算。GitHub 正式源，KV 待同步。详见 references/gameplay-and-feel.md、references/automated-playtest.md。
-
-## v4.10 参数自主发现与视觉防退化（强制）
-涉及可见画面、视觉质量、复现或发布，必须加载 visual-quality；用户提供目标和参考即可，Agent 自主建立参数来源/依赖账本、冻结黄金场景与独立 QA 计划、真实运行截图、客观分析、独立多模态审查、限预算修复与留出验证，最后执行不可绕过的门禁。禁止要求用户填专业参数、假装原版精确值、低质占位冒充成品、修改标准掩盖退化。未接入实际渲染/审查/目标设备一律标 PENDING，继续无依赖任务。tools/visual-quality.mjs 提供证据结构审计、坐标寻优、RGB MAE、门禁参考实现；不是完整 GPU/视觉模型运行器。现有 gamekit verify 和项目门禁继续有效。详见 references/visual-quality-engineering.md、references/v4.10-handoff.md。

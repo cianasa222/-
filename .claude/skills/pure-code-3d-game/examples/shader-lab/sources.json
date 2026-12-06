@@ -1,0 +1,121 @@
+{
+  "schema": "gamekit-local-parameters-v1",
+  "sources": [
+    {
+      "id": "lab-design",
+      "file": "presets.json",
+      "sha256": "581b27f864fe0739d7ed43d96cf4bbac7604167e8458c48fd4cf03022f43371f",
+      "role": "project-design"
+    }
+  ],
+  "bindings": [
+    {
+      "source": "lab-design",
+      "id": "ice.amplitude",
+      "pointer": "/ice/amplitudeMm",
+      "unit": "mm"
+    },
+    {
+      "source": "lab-design",
+      "id": "ice.wavelength",
+      "pointer": "/ice/wavelength",
+      "unit": "m"
+    },
+    {
+      "source": "lab-design",
+      "id": "ice.roughness",
+      "pointer": "/ice/roughness",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "ice.exposure",
+      "pointer": "/ice/exposure",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "ice.ior",
+      "pointer": "/ice/ior",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "ice.seed",
+      "pointer": "/ice/seed",
+      "unit": "rad"
+    },
+    {
+      "source": "lab-design",
+      "id": "snow.amplitude",
+      "pointer": "/snow/amplitudeMm",
+      "unit": "mm"
+    },
+    {
+      "source": "lab-design",
+      "id": "snow.wavelength",
+      "pointer": "/snow/wavelength",
+      "unit": "m"
+    },
+    {
+      "source": "lab-design",
+      "id": "snow.roughness",
+      "pointer": "/snow/roughness",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "snow.exposure",
+      "pointer": "/snow/exposure",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "snow.ior",
+      "pointer": "/snow/ior",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "snow.seed",
+      "pointer": "/snow/seed",
+      "unit": "rad"
+    },
+    {
+      "source": "lab-design",
+      "id": "water.amplitude",
+      "pointer": "/water/amplitudeMm",
+      "unit": "mm"
+    },
+    {
+      "source": "lab-design",
+      "id": "water.wavelength",
+      "pointer": "/water/wavelength",
+      "unit": "m"
+    },
+    {
+      "source": "lab-design",
+      "id": "water.roughness",
+      "pointer": "/water/roughness",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "water.exposure",
+      "pointer": "/water/exposure",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "water.ior",
+      "pointer": "/water/ior",
+      "unit": "1"
+    },
+    {
+      "source": "lab-design",
+      "id": "water.seed",
+      "pointer": "/water/seed",
+      "unit": "rad"
+    }
+  ]
+}
