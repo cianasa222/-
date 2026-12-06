@@ -1,5 +1,5 @@
 {
-  "version": "4.12.0",
+  "version": "4.13.0",
   "core": [
     "SKILL.md",
     "references/strict-procedural-world.md",
@@ -359,6 +359,21 @@
         "tools/web-accept.mjs",
         "examples/playable-web/web-accept.json",
         "examples/playable-web/build.mjs"
+      ]
+    },
+    "device-performance": {
+      "depends": [
+        "performance",
+        "verification"
+      ],
+      "trigger": "iPhone, Safari, mobile real-device frame cadence, frame-time, 60fps, 真机, 掉帧, 帧时间",
+      "files": [
+        "references/device-frame-evidence.md",
+        "tools/frame-capture.mjs",
+        "tools/frame-panel.mjs",
+        "tools/check-frames.mjs",
+        "examples/frame-capture/plan.json",
+        "examples/frame-capture/iphone-highest.example.json"
       ]
     }
   }

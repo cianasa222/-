@@ -184,7 +184,7 @@ import {makeGame} from '../game/runtime.mjs';\nconst config=JSON.parse(fs.readFi
   'tasks/example-character.json': JSON.stringify({ id: 'character-001', baseRevision: 'BASE_SHA_REQUIRED', allowedPaths: ['game/actor.mjs', 'character/**', 'lab/**'], forbiddenPaths: ['game/runtime.mjs', 'game/world.mjs'] }, null, 2) + '\n',
   'README.md': '# Procedural GameKit starter (NOT a finished 3D game)\n\nThis is a **headless compositional skeleton**. It deliberately does not claim to render WebGPU characters or satisfy the visual acceptance gate. Replace the actor with validated Character Lab output, implement a real renderer and collect GPU screenshots before release.\n\nRun `node --test` then `node tools/gamekit.mjs check .`. Use `verify . --evidence path/to/evidence.json` only after actual hardware/browser evidence is collected.\n',
 };
-const webTools=['browser-playtest.mjs','state-expectation.mjs','procedural-gate.mjs','web-accept.mjs'];
+const webTools=['browser-playtest.mjs','state-expectation.mjs','procedural-gate.mjs','web-accept.mjs','frame-capture.mjs','frame-panel.mjs','check-frames.mjs'];
 function init() {
   assert(!exists(path.join(root, 'gamekit.json')), 'Target already initialized; refusing overwrite');
   const outputs=[...Object.keys(TEMPLATE),'quality-contract.json','tools/gamekit.mjs','tools/quality-example.json','tools/quality-contract.mjs','tools/production.mjs',...webTools.map(n=>'tools/'+n)];
@@ -230,7 +230,15 @@ async function verifyWebIfConfigured(project){
   return runWebConfig(config);
 }
 try {
-  if(command==='web-accept')console.log(JSON.stringify(await runWebConfig(flag('--config',null)),null,2));
+  if(command==='frame-check'){
+    const plan=flag('--plan',null),capture=flag('--capture',null);
+    assert(plan&&capture,'Supply --plan LOCKED_PLAN.json --capture RAW_CAPTURE.json');
+    const {checkFrameFiles}=await import('./check-frames.mjs');
+    const result=checkFrameFiles(inside(plan),inside(capture));
+    console.log(JSON.stringify(result,null,2));
+    if(['INVALID_TRACE','CADENCE_FAIL'].includes(result.status))process.exitCode=1;
+  }
+  else if(command==='web-accept')console.log(JSON.stringify(await runWebConfig(flag('--config',null)),null,2));
   else if(command==='init'){
     const profile=flag('--profile','general');
     assert(profile==='general'||profile==='web3d','Unknown profile');
@@ -261,6 +269,6 @@ try {
     const evidence = command === 'verify' ? verifyEvidence(p) : null;
     const web = command === 'verify' ? await verifyWebIfConfigured(p) : null;
     console.log(JSON.stringify({ status: 'PASS', gate: command === 'verify' ? 'release-evidence-checked' : 'architecture-only', modules: mods.map(m => m.id), task, evidence, ...(web?{web}:{}) }, null, 2));
-  } else if (command === 'help') console.log('node gamekit.mjs init <dir> [--profile general|web3d] | plan <dir> [--stage prototype|slice|release] | check <dir> [--task tasks/x.json --changed path...] | verify <dir> --evidence evidence.json [--web-config config.json] | web-accept <dir> --config config.json');
+  } else if (command === 'help') console.log('node gamekit.mjs init <dir> [--profile general|web3d] | plan <dir> [--stage prototype|slice|release] | check <dir> [--task tasks/x.json --changed path...] | verify <dir> --evidence evidence.json [--web-config config.json] | web-accept <dir> --config config.json | frame-check <dir> --plan plan.json --capture capture.json');
   else error('Unknown command: ' + command);
 } catch (e) { console.error('GAMEKIT GATE FAIL:', e.message); process.exitCode = 1; }

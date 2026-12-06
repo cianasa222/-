@@ -1,0 +1,233 @@
+{
+  "schema": "gamekit-capabilities-v1",
+  "entries": {
+    "architecture": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "项目契约、依赖树、固定边界与 headless 组装。",
+      "notProven": "不是完整游戏；没有项目架构验收。",
+      "anchors": [
+        "tools/gamekit.mjs"
+      ]
+    },
+    "geometry": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "确定性噪声、曲面和数学组件。",
+      "notProven": "不是任意物件或高保真地形一键生成器。",
+      "anchors": [
+        "tools/procedural-core.mjs"
+      ]
+    },
+    "character": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "骨骼/IK、体型与角色材质的程序组件。",
+      "notProven": "完整角色、真实操控和美术仍要生产项目验。",
+      "anchors": [
+        "tools/rig-kit.mjs"
+      ]
+    },
+    "surface": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "服装和表面参数组件。",
+      "notProven": "未验证完整角色蒙皮、织物真实效果。",
+      "anchors": [
+        "tools/wardrobe.mjs"
+      ]
+    },
+    "lighting": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "可复用光照配置和实现组件。",
+      "notProven": "不等于游戏的正式 BRDF、静态探针或真机光照。",
+      "anchors": [
+        "tools/light-rig.mjs"
+      ]
+    },
+    "scene": {
+      "level": "REFERENCE_ONLY",
+      "delivers": "程序场景路线和配方说明。",
+      "notProven": "无通用完整关卡生成器。",
+      "anchors": [
+        "references/recipe-schema.md"
+      ]
+    },
+    "ui": {
+      "level": "REFERENCE_ONLY",
+      "delivers": "程序化 UI 约束和设计索引。",
+      "notProven": "不包办任意 UI 或目标设备交互。",
+      "anchors": [
+        "references/procedural-ui-ux.md"
+      ]
+    },
+    "performance": {
+      "level": "REFERENCE_ONLY",
+      "delivers": "热点与计时参考；真实采样另走 device-performance。",
+      "notProven": "无项目的真实 GPU profiler。",
+      "anchors": [
+        "references/performance-hotpaths.md"
+      ]
+    },
+    "verification": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "验收结构、PNG 解析和构建证据。",
+      "notProven": "不能用字段代替项目真实运行或独立审查。",
+      "anchors": [
+        "tools/quality-contract.mjs"
+      ]
+    },
+    "raea": {
+      "level": "REFERENCE_ONLY",
+      "delivers": "原生渲染路由与资料。",
+      "notProven": "环境依赖可选；无默认安装、无本项目 Raea 验收。",
+      "anchors": [
+        "integrations/raea-gamekit/SKILL.md"
+      ]
+    },
+    "web3d": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "Web 入口和纯代码静态审计。",
+      "notProven": "Web 3D 原型未等同可发布 3D 游戏。",
+      "anchors": [
+        "tools/procedural-gate.mjs"
+      ]
+    },
+    "audio": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "基础合成波形与程序音频参考。",
+      "notProven": "无实机听觉审查。",
+      "anchors": [
+        "tools/procedural-core.mjs"
+      ]
+    },
+    "compute": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "算力政策和预算规则。",
+      "notProven": "不是已部署的 Colab 网关或计费验证。",
+      "anchors": [
+        "tools/compute-policy.mjs"
+      ]
+    },
+    "motion": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "语义骨架和局部动作数学。",
+      "notProven": "未证明不同游戏动作质量。",
+      "anchors": [
+        "tools/motion-kit.mjs"
+      ]
+    },
+    "physics": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "约束和二级运动参考组件。",
+      "notProven": "不是全功能物理引擎。",
+      "anchors": [
+        "tools/secondary-physics.mjs"
+      ]
+    },
+    "vfx": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "种子化 VFX 组件和参数。",
+      "notProven": "没证明项目要求的 GPU 特效、画质或预算。",
+      "anchors": [
+        "tools/vfx-kit.mjs"
+      ]
+    },
+    "engines": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "固定步长组件与第三方引擎适配路线。",
+      "notProven": "实际 Three/Godot/Bevy 绑定须在具体项目实现。",
+      "anchors": [
+        "tools/fixed-clock.mjs"
+      ]
+    },
+    "registry": {
+      "level": "REFERENCE_ONLY",
+      "delivers": "技术来源索引与授权路线。",
+      "notProven": "不是自动安装或验证每个上游算法。",
+      "anchors": [
+        "ALGORITHMS.json"
+      ]
+    },
+    "animation": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "动画评估基础组件。",
+      "notProven": "Ozz 原生/WASM 不是默认已接入。",
+      "anchors": [
+        "tools/animation-runtime.mjs"
+      ]
+    },
+    "gameplay": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "常用输入和场景手感组件。",
+      "notProven": "不自动实现完整玩法。",
+      "anchors": [
+        "tools/gameplay-kit.mjs"
+      ]
+    },
+    "playtest": {
+      "level": "SAMPLE_EXECUTED",
+      "delivers": "真实 Chromium 键鼠、触屏模拟和状态断言。",
+      "notProven": "不是 Safari 真机、也不能代替视觉验收。",
+      "anchors": [
+        "tests/test_web_accept.mjs"
+      ],
+      "evidence": "4.12 门禁回归；真实浏览器样例与坏逻辑拒绝。"
+    },
+    "opengame": {
+      "level": "REFERENCE_ONLY",
+      "delivers": "从 OpenGame 取模板和流程参考。",
+      "notProven": "不等于复制资产或迁移模板进入项目。",
+      "anchors": [
+        "integrations/opengame/SKILL.md"
+      ]
+    },
+    "visual-quality": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "冻结计划、复核证据和量化差异。",
+      "notProven": "独立视觉模型没有自动连到所有项目。",
+      "anchors": [
+        "tools/visual-quality.mjs"
+      ]
+    },
+    "parameter-discovery": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "查证任务、授权 JSON 读取及单位换算。",
+      "notProven": "公开网页、二进制和实机仍需项目/Agent 接入。",
+      "anchors": [
+        "tools/parameter-discovery.mjs"
+      ]
+    },
+    "procedural-shaders": {
+      "level": "SAMPLE_EXECUTED",
+      "delivers": "冰雪水程序光照样例与 Uniform 读回。",
+      "notProven": "不是实际全项目 Shader 组合或 iPhone 画质。",
+      "anchors": [
+        "examples/shader-lab/runtime.js"
+      ],
+      "evidence": "4.11 实跑 Chromium SwiftShader 鉴别绑定和像素变化。"
+    },
+    "procedural-hardware": {
+      "level": "TOOLS_AVAILABLE",
+      "delivers": "电视/电脑参数图及设计路线。",
+      "notProven": "没有一键整机几何生成器。",
+      "anchors": [
+        "examples/hardware-computer.json"
+      ]
+    },
+    "web-delivery": {
+      "level": "SAMPLE_EXECUTED",
+      "delivers": "code-only/hybrid 实际包和资源请求验收。",
+      "notProven": "不是项目默认可部署、也不替代真机。",
+      "anchors": [
+        "tests/test_web_accept.mjs"
+      ],
+      "evidence": "4.12 工程级纯代码/资产挂载正反例。"
+    },
+    "device-performance": {
+      "level": "SAMPLE_EXECUTED",
+      "delivers": "接实际帧循环的采样、下载和复算。",
+      "notProven": "未运行实际 iPhone；没有 GPU 时序或热数据。",
+      "anchors": [
+        "examples/frame-capture/demo.mjs"
+      ],
+      "evidence": "4.13 Chromium 实际渲染循环、浏览器下载与命令行复算。"
+    }
+  }
+}

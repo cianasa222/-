@@ -1,4 +1,4 @@
-# 安装与发布：GameKit v4.12
+# 安装与发布：GameKit v4.13
 
 GitHub 为正式入口。打开仓库的 `.claude/skills/pure-code-3d-game/CURRENT.json`，确认版本与 SHA-256，再从对应固定提交下载完整技能目录。不要只复制一份 SKILL.md，脚本、样例、索引和引用采用相对路径。
 
@@ -18,3 +18,5 @@ node tools/shader-lab.mjs build ./shader-lab.html
 
 
 仅需一次实际试玩入口：复制可玩切片，按 [Web 交付门禁](web-delivery-gate.md) 执行；移植项目选 hybrid，不移除授权资产。
+
+用 [能力清单](capability-status.md) 区分已跑样例与资料；真机帧时间入口见 [设备证据](device-frame-evidence.md)。

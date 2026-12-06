@@ -1,0 +1,33 @@
+{
+  "schema": "gamekit-frame-plan-v1",
+  "planId": "project-iphone-highest-example",
+  "buildId": "REPLACE-WITH-ACTUAL-BUILD-ID",
+  "purpose": "highest-tier-device",
+  "qualityTier": "highest",
+  "qualityPreset": "REPLACE-WITH-ENGINE-REAL-HIGHEST-PRESET",
+  "renderScale": 1,
+  "minWidth": 1170,
+  "minHeight": 1900,
+  "runMs": 600000,
+  "warmupMs": 30000,
+  "windowMs": 60000,
+  "targetFps": 60,
+  "minimumFps": 59.5,
+  "maxP95Ms": 17.5,
+  "maxP99Ms": 25,
+  "maxSlowPercent": 1,
+  "route": [
+    {
+      "scene": "ice",
+      "minMs": 30000
+    },
+    {
+      "scene": "snow",
+      "minMs": 30000
+    },
+    {
+      "scene": "coast",
+      "minMs": 30000
+    }
+  ]
+}

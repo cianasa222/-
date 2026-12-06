@@ -3,7 +3,7 @@ name: pure-code-3d-game
 description: Build and verify code-driven games and procedural game content. Use for scripted meshes, characters, vehicles, TV/computer props, shaders, terrain, water, snow and lighting. Derive and trace missing engineering parameters, run playable slices and visual regressions, and respect the existing engine and target devices.
 ---
 
-# 通用代码游戏开发 · GameKit 4.12
+# 通用代码游戏开发 · GameKit 4.13
 
 保留原技能标识供已有项目定位。通用开发契约支持 2D、2.5D、3D、文字与界面驱动玩法；视角和引擎由项目选定。Node ≥20 只用于开发期契约工具。正式游戏沿用项目语言、引擎、平台构建和测试入口。
 
@@ -20,6 +20,8 @@ description: Build and verify code-driven games and procedural game content. Use
 涉及程序化 Shader、冰雪水体、地形、天空或屏幕材质：加载 [procedural-shaders](references/procedural-shaders.md)，用 `node tools/shader-lab.mjs build ./shader-lab.html` 演练从来源读值、实际绑定到像素反馈。涉及电视、显示器、机箱及内部零件：加载 [procedural-hardware](references/procedural-hardware.md)，先按任务镜头与可拆需求生成参数任务。用户不必逐项描述；不要套错型号，或把原创设计假说标成原厂实测。新建默认纯代码；已经授权且明确采用 hybrid 的项目不被本技能擅自改动。
 
 Web 可玩交付加载 [web-delivery](references/web-delivery-gate.md)：用同一条 `gamekit web-accept` 验收键盘/触屏的状态变化、两份生成产物与实际资源请求。code-only 禁预制素材；hybrid 保留并核对授权资产的来源/哈希，适用于遇境。没有 iPhone 和独立视觉证据时，只能标工程通过，不作为发布签收。
+
+在 [能力清单](references/capability-status.md) 先确认选定模块是参考、工具还是已实跑样例；不能将任何等级等同项目验收。iPhone、Safari 或最高画质 60 帧任务加载 [device-performance](references/device-frame-evidence.md)，在真实渲染回调记录，停后台或调低画质就使本次证据无效。不把云跑样例冒充真机。
 
 ## 开工读取顺序
 
