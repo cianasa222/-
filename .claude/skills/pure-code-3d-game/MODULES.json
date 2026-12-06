@@ -306,6 +306,17 @@
         "tools/visual-quality.mjs",
         "tests/test_visual_quality.mjs"
       ]
+    },
+    "parameter-discovery": {
+      "depends": [
+        "registry"
+      ],
+      "trigger": "parameter discovery, physical constants, vehicle recipe, reverse lighting, material parameters, units, reference data",
+      "files": [
+        "references/parameter-discovery.md",
+        "tools/parameter-discovery.mjs",
+        "tests/test_parameter_discovery.mjs"
+      ]
     }
   }
 }

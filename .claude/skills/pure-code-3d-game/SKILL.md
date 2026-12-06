@@ -11,7 +11,7 @@ description: Develop original code-driven games across genres, dimensions, camer
 
 严格 code-only：所有运行时可见、可听、可交互内容由合法算法、参数、Seed、时间生成，禁止导入或伪装外部预制网格、贴图、音频、录制动画、密集模型数组。引擎库/源码可在许可审计后复用。生成缓存可删后复算。
 
-先读 CURRENT.json 和 MODULES.json，加载本 SKILL.md、strict-procedural-world.md、environment-evidence.md；按触发条件只读对应模块和依赖。可运行 node tools/module-router.mjs character ui 等，KV 用 CURRENT 的 immutable_version_prefix 拼接路径；upstreamOptional 只在需要时读取，不必整包加载。Bundle 保留给离线 AI。
+先读 CURRENT.json 和 MODULES.json，加载本 SKILL.md、strict-procedural-world.md、environment-evidence.md；按触发条件只读对应模块和依赖。 涉及车辆、物理常量、尺寸、镜头、光照或材质反求时，先按 [参数自主发现](references/parameter-discovery.md) 生成查证任务；技术参数不转交用户填写，查不到标未知。可运行 node tools/module-router.mjs character ui 等，KV 用 CURRENT 的 immutable_version_prefix 拼接路径；upstreamOptional 只在需要时读取，不必整包加载。Bundle 保留给离线 AI。
 
 质量底线不是艺术风格：Cold Smoke 的 SDF 雪装、藏脸、成人比例和相机是可选配方，不是通用限制。依据 brief 自动选 SDF、CSG、loft、参数曲面、实体布尔等；人物由 RigRecipe、骨骼层级、IK、蒙皮、动作意图生成；允许面部、非人形和风格化，禁止粗糙占位冒充精细成品。详见 references/algorithm-routing.md、references/rig-motion-kit.md。
 
